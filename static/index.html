@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DropSafe — send the big file, it expires</title>
+<meta name="description" content="Secure temporary file transfer. Drag, drop, share an expiring link. Optional password. No signup on either end.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="top">
+  <span class="logo">drop<span>safe</span></span>
+  <span class="top-note">no signup · auto-deletes</span>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Send the big file.<br><em>It expires.</em></h1>
+    <p class="sub">Drag it in, share the link, done. No accounts on either end,
+    no ads, and the file deletes itself.</p>
+  </section>
+
+  <section class="panel" id="uploadPanel">
+    <div class="drop" id="drop">
+      <input type="file" id="fileInput" hidden>
+      <p class="drop-main">Drop your file here</p>
+      <p class="drop-hint">or click to browse · up to 200 MB</p>
+      <p class="file-chip" id="fileChip" hidden></p>
+    </div>
+
+    <div class="opts">
+      <label>Expires after
+        <select id="expires">
+          <option value="1">1 hour</option>
+          <option value="24" selected>24 hours</option>
+          <option value="72">3 days</option>
+          <option value="168">7 days</option>
+        </select>
+      </label>
+      <label>Download limit
+        <select id="maxDownloads">
+          <option value="">No limit</option>
+          <option value="1">1 download</option>
+          <option value="5">5 downloads</option>
+          <option value="20">20 downloads</option>
+        </select>
+      </label>
+      <label style="grid-column: 1 / -1">Password (optional)
+        <input type="password" id="password" placeholder="Leave empty for none" autocomplete="new-password">
+      </label>
+    </div>
+
+    <button class="cta" id="sendBtn" disabled>Get my link</button>
+    <div class="progress" id="progress" hidden><div class="progress-fill" id="progressFill"></div></div>
+    <p class="status-msg" id="statusMsg" hidden></p>
+  </section>
+
+  <section class="panel ticket" id="ticket" hidden>
+    <h2>Your file is live ✓</h2>
+
+    <span class="lbl">Share this link</span>
+    <div class="link-row">
+      <input readonly id="shareUrl">
+      <button class="copy-btn" data-copy="shareUrl">COPY</button>
+    </div>
+
+    <span class="lbl">Your private status link — see downloads, delete early. Keep it to yourself.</span>
+    <div class="link-row">
+      <input readonly id="statusUrl">
+      <button class="copy-btn" data-copy="statusUrl">COPY</button>
+    </div>
+
+    <div class="qr-wrap"><img id="qrImg" alt="QR code for the share link" width="164" height="164"></div>
+    <p class="meta-row" id="ticketMeta"></p>
+    <button class="cta" id="anotherBtn" style="margin-top: 1.4rem">Send another file</button>
+  </section>
+</main>
+
+<footer>
+  <p>files auto-delete at expiry · passwords are hashed · no tracking</p>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

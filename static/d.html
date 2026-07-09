@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DropSafe — download</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="/" style="text-decoration:none;color:inherit">drop<span>safe</span></a>
+  <span class="top-note">secure transfer</span>
+</header>
+
+<main>
+  <section class="hero"><h1>Someone sent you <em>a file.</em></h1></section>
+
+  <section class="panel file-card" id="card">
+    <p class="status-msg" id="msg">Checking the link…</p>
+    <div id="fileInfo" hidden>
+      <p class="file-name" id="fileName"></p>
+      <p class="file-meta" id="fileMeta"></p>
+      <div class="pw-row" id="pwRow" hidden>
+        <input type="password" id="pw" placeholder="This file needs a password" autocomplete="off">
+      </div>
+      <button class="cta" id="dlBtn">Download</button>
+      <p class="status-msg error" id="err" hidden></p>
+    </div>
+  </section>
+</main>
+
+<footer><p>files auto-delete at expiry · no tracking</p></footer>
+
+<script src="/download.js"></script>
+</body>
+</html>

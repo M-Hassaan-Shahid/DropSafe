@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DropSafe — transfer status</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="/" style="text-decoration:none;color:inherit">drop<span>safe</span></a>
+  <span class="top-note">sender status — private</span>
+</header>
+
+<main>
+  <section class="hero"><h1>Transfer <em>status.</em></h1></section>
+
+  <section class="panel" id="panel">
+    <p class="status-msg" id="msg">Loading…</p>
+    <div id="content" hidden>
+      <p class="file-name" id="fileName"></p>
+      <div class="stat-grid">
+        <div class="stat"><div class="num" id="dlCount">0</div><div class="cap">downloads</div></div>
+        <div class="stat"><div class="num" id="dlLeft">∞</div><div class="cap">remaining</div></div>
+        <div class="stat"><div class="num" id="expiresIn">—</div><div class="cap">expires in</div></div>
+      </div>
+      <span class="lbl" style="font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:1.2rem;display:block">Download log</span>
+      <ul class="dl-log" id="log"></ul>
+      <button class="danger-btn" id="deleteBtn">Delete this file now</button>
+    </div>
+  </section>
+</main>
+
+<footer><p>this page updates on refresh — it is your download notification</p></footer>
+
+<script src="/status.js"></script>
+</body>
+</html>
